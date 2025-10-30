@@ -185,7 +185,7 @@ backend:
 frontend:
   - task: "Basic Home page + axios call to /api/"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "medium"
@@ -194,6 +194,42 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "No UI changes yet; to be redesigned per user's request."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Home page loads correctly with proper header navigation (Home/Syllabus links), theme toggle functionality working, and clean UI design. Navigation to syllabus works properly."
+  - task: "Header and Theme Toggle"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/SiteHeader.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Header contains required Home and Syllabus links. Theme toggle switches between light/dark modes correctly, adds/removes 'dark' class on html root element, and persists for session. All navigation links functional."
+  - task: "Syllabus Page Cards and Search"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/SyllabusExplorer.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Syllabus page renders 8 cards (exceeds >=6 requirement). Cards display neon glow hover effects with proper CSS classes. Search functionality works correctly: typing 'probability' filters to 1 result, clearing search restores all 8 cards. All cards clickable and responsive."
+  - task: "Modal Functionality and Content Rendering"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/ContentViewer.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Modal opens correctly when clicking cards, displays in-app content without navigation. Close button works properly. Content rendering excellent: 13 KaTeX math elements detected, 2 syntax-highlighted code blocks found, 1 image loaded. ReactMarkdown with rehype-katex and rehype-highlight working correctly. Minor: Console warnings about missing aria-describedby for DialogContent (accessibility improvement needed but not critical)."
 metadata:
   created_by: "main_agent"
   version: "1.0"
