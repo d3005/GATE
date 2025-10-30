@@ -146,6 +146,17 @@ backend:
       - working: true
         agent: "testing"
         comment: "✅ PASSED - GET /api/status returns array of status checks with valid structure. Previously created item found in list. All timestamps are valid ISO format and convertible to datetime objects. MongoDB integration working correctly."
+  - task: "GET /api/syllabus (syllabus data)"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - GET /api/syllabus returns array of 4 subjects with correct structure: [{ subject: string, topics: [{ name: string, resources: [{title, url}] }] }]. All URLs are valid HTTP/HTTPS format. JSON serialization works correctly with 200 status code. Validated structure includes Mathematics, Programming and Data Structures, Databases and Warehousing, and Artificial Intelligence subjects with proper topic and resource hierarchies."
 frontend:
   - task: "Basic Home page + axios call to /api/"
     implemented: true
