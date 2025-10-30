@@ -563,21 +563,30 @@ def main():
         "hello_world": False,
         "create_status": False,
         "get_status": False,
-        "get_syllabus": False
+        "get_syllabus": False,
+        "get_syllabus_meta": False,
+        "chunked_upload_workflow": False
     }
     
-    # Test 1: Hello World endpoint
+    # Test 1: Hello World endpoint (regression check)
     test_results["hello_world"] = test_hello_world_endpoint(base_url)
     
-    # Test 2: Create status check
+    # Test 2: Create status check (regression check)
     create_success, created_item = test_create_status_check(base_url)
     test_results["create_status"] = create_success
     
-    # Test 3: Get status checks (including verification of created item)
+    # Test 3: Get status checks (regression check)
     test_results["get_status"] = test_get_status_checks(base_url, created_item)
     
-    # Test 4: Get syllabus endpoint
+    # Test 4: Get syllabus endpoint (updated structure)
     test_results["get_syllabus"] = test_get_syllabus(base_url)
+    
+    # Test 5: Get syllabus meta endpoint (new)
+    meta_success, meta_data = test_get_syllabus_meta(base_url)
+    test_results["get_syllabus_meta"] = meta_success
+    
+    # Test 6: Chunked upload workflow (new)
+    test_results["chunked_upload_workflow"] = test_chunked_upload_workflow(base_url)
     
     # Summary
     print("\n" + "=" * 50)
