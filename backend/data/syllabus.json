@@ -1,12 +1,42 @@
 [
   {
-    "subject": "Test Subject 1",
-    "summary": "Test summary for subject 1",
-    "content": "Test content for subject 1 with some details."
+    "subject": "General Aptitude",
+    "summary": "Common section in all GATE papers, including verbal reasoning, quantitative ability, and numerical skills.",
+    "content": "# General Aptitude\n\nCovers verbal ability, quantitative aptitude, and reasoning.\n\n- Verbal: grammar, vocabulary, reading comprehension\n- Quantitative: percentages, ratio, averages, progressions\n- Reasoning: series, analogies, data interpretation\n\n> Tip: Practice mixed sets with a timer."
   },
   {
-    "subject": "Test Subject 2",
-    "summary": "Test summary for subject 2",
-    "content": "Test content for subject 2 with more details and information."
+    "subject": "Probability and Statistics",
+    "summary": "Permutations, combinations, probability axioms, distributions, Bayes’ theorem, CLT, hypothesis testing.",
+    "content": "# Probability and Statistics\n\n- Counting: permutations, combinations\n- Axioms of probability, conditional probability\n- Distributions: Binomial, Poisson, Normal\n- Bayes' theorem: $$ P(A|B) = \\frac{P(B|A) P(A)}{P(B)} $$\n- CLT, Law of large numbers\n- Estimation and hypothesis testing (z, t, chi-square)\n\n```python\n# Python: sample from normal and estimate mean\nimport numpy as np\nsamples = np.random.normal(loc=0, scale=1, size=10_000)\nest_mean = samples.mean()\nprint(round(est_mean, 3))\n```"
+  },
+  {
+    "subject": "Linear Algebra",
+    "summary": "Vector spaces, matrices, determinants, eigen decomposition, Gaussian elimination, LU/SVD.",
+    "content": "# Linear Algebra\n\n- Vector spaces, subspaces, bases, dimension\n- Matrices, determinants, rank\n- Eigenvalues/eigenvectors: $$ A v = \\lambda v $$\n- Decompositions: LU, QR, SVD\n\n```python\n# Numpy: eigenvalues\nimport numpy as np\nA = np.array([[2, 1],[1, 2]])\nvals, vecs = np.linalg.eig(A)\nprint(vals)\n```"
+  },
+  {
+    "subject": "Calculus and Optimization",
+    "summary": "Single/multivariable calculus, Taylor series, maxima/minima, optimization basics.",
+    "content": "# Calculus and Optimization\n\n- Limits, continuity, differentiability\n- Taylor series: $$ f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x-a)^n $$\n- Gradient, Hessian, convexity\n- Unconstrained/constrained optimization basics\n\n![Gradient Descent](https://upload.wikimedia.org/wikipedia/commons/7/7e/Gradient_descent.png)"
+  },
+  {
+    "subject": "Programming, Data Structures and Algorithms",
+    "summary": "Python emphasis; stacks, queues, trees, graphs; searching/sorting; divide & conquer; shortest paths.",
+    "content": "# Programming, Data Structures and Algorithms\n\n- Python fundamentals and idioms\n- Data structures: stacks, queues, linked lists, trees, hash tables\n- Sorting: selection, insertion, merge, quicksort\n- Graphs: BFS/DFS, Dijkstra/shortest path\n\n```python\n# Python: BFS\nfrom collections import deque\n\ndef bfs(graph, start):\n    q, seen = deque([start]), {start}\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in graph.get(u, []):\n            if v not in seen:\n                seen.add(v)\n                q.append(v)\n    return order\n```"
+  },
+  {
+    "subject": "Database Management and Warehousing",
+    "summary": "ER models, relational algebra, SQL, normal forms, indexing, file organization.",
+    "content": "# Database Management and Warehousing\n\n- ER model → relational schema\n- Relational algebra, tuple calculus\n- SQL: SELECT, JOIN, GROUP BY, HAVING\n- Normalization: 1NF, 2NF, 3NF, BCNF\n- Indexing and file organization\n\n```sql\n-- SQL: total orders per customer\nSELECT customer_id, COUNT(*) AS total\nFROM orders\nGROUP BY customer_id\nORDER BY total DESC;\n```"
+  },
+  {
+    "subject": "Machine Learning",
+    "summary": "Supervised/unsupervised learning, regression, classification, clustering, DR, SVM, NNs, bias-variance.",
+    "content": "# Machine Learning\n\n- Supervised vs unsupervised\n- Regression, classification, clustering\n- Dimensionality reduction (PCA): SVD on covariance\n- SVM margin maximization\n- Neural networks basics\n- Bias–variance tradeoff, cross‑validation\n\n$$ \nJ(\\theta) = \\frac{1}{2m} \\sum_{i=1}^{m} (h_\\theta(x^{(i)}) - y^{(i)})^2 \n$$"
+  },
+  {
+    "subject": "Artificial Intelligence",
+    "summary": "Search strategies, logic, reasoning under uncertainty, inference, conditional independence, sampling.",
+    "content": "# Artificial Intelligence\n\n- Search: uninformed (BFS/DFS) and informed (A*)\n- Logic: propositional, predicate\n- Inference: exact and approximate\n- Probabilistic reasoning, conditional independence\n- Sampling methods (Gibbs, rejection sampling)\n\n```python\n# A* skeleton\nimport heapq\n\ndef astar(start, goal, neighbors, h):\n    pq = [(0 + h(start), 0, start, None)]\n    seen = {}\n    while pq:\n        f, g, u, parent = heapq.heappop(pq)\n        if u in seen and seen[u] <= g:\n            continue\n        seen[u] = g\n        if u == goal:\n            return g\n        for v, w in neighbors(u):\n            heapq.heappush(pq, (g + w + h(v), g + w, v, u))\n```"
   }
 ]
