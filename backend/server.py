@@ -6,9 +6,10 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
+import json
 
 
 ROOT_DIR = Path(__file__).parent
@@ -36,6 +37,21 @@ class StatusCheck(BaseModel):
 
 class StatusCheckCreate(BaseModel):
     client_name: str
+
+
+# Syllabus models
+class Resource(BaseModel):
+    title: str
+    url: str
+
+class Topic(BaseModel):
+    name: str
+    resources: List[Resource] = []
+
+class Subject(BaseModel):
+    subject: str
+    topics: List[Topic] = []
+
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
@@ -65,6 +81,18 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# New: Serve syllabus data derived from dsai-gate repository
+@api_router.get("/syllabus", response_model=List[Subject])
+async def get_syllabus():
+    data_path = ROOT_DIR / "data" / "syllabus.json"
+    with open(data_path, "r", encoding="utf-8") as f:
+        raw = json.load(f)
+    # Pydantic will validate/shape the data
+    subjects = [Subject(**s) for s in raw]
+    return subjects
+
 
 # Include the router in the main app
 app.include_router(api_router)

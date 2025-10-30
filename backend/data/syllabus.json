@@ -1,0 +1,95 @@
+[
+  {
+    "subject": "Mathematics",
+    "topics": [
+      {
+        "name": "Probability & Statistics",
+        "resources": [
+          {"title": "Overview (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#probability--statistics"},
+          {"title": "GATE DSAI - Probability & Stats (Careers360)", "url": "https://engineering.careers360.com/articles/gate-data-science-and-ai-syllabus"}
+        ]
+      },
+      {
+        "name": "Linear Algebra",
+        "resources": [
+          {"title": "Overview (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#linear-algebra"}
+        ]
+      },
+      {
+        "name": "Calculus & Optimization",
+        "resources": [
+          {"title": "Functions, limits, continuity (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#calculus--optimization"}
+        ]
+      }
+    ]
+  },
+  {
+    "subject": "Programming and Data Structures",
+    "topics": [
+      {
+        "name": "Python Programming Basics",
+        "resources": [
+          {"title": "Programming (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#programming"}
+        ]
+      },
+      {
+        "name": "Data Structures (Stacks, Queues, Lists, Trees, Hashing)",
+        "resources": [
+          {"title": "Data Structures (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#data-structures-and-algorithms"}
+        ]
+      },
+      {
+        "name": "Algorithms (Searching, Sorting, Graphs)",
+        "resources": [
+          {"title": "Algorithms (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#data-structures-and-algorithms"}
+        ]
+      }
+    ]
+  },
+  {
+    "subject": "Databases and Warehousing",
+    "topics": [
+      {
+        "name": "ER Model, Relational Algebra, SQL",
+        "resources": [
+          {"title": "DBMS (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#database-management"}
+        ]
+      },
+      {
+        "name": "Normalization, Indexing",
+        "resources": [
+          {"title": "DBMS (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#database-management"}
+        ]
+      },
+      {
+        "name": "Data Warehousing Basics",
+        "resources": [
+          {"title": "Data Warehousing (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#data-warehousing"}
+        ]
+      }
+    ]
+  },
+  {
+    "subject": "Artificial Intelligence",
+    "topics": [
+      {
+        "name": "Search Algorithms (uninformed, informed, adversarial)",
+        "resources": [
+          {"title": "AI (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#artificial-intelligence"}
+        ]
+      },
+      {
+        "name": "Machine Learning Fundamentals",
+        "resources": [
+          {"title": "ML in DSAI (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#machine-learning"}
+        ]
+      },
+      {
+        "name": "Reasoning Under Uncertainty",
+        "resources": [
+          {"title": "AI topics (dsai-gate)", "url": "https://github.com/DS-AI-GATE/dsai-gate#artificial-intelligence"}
+        ]
+      }
+    ]
+  }
+]
