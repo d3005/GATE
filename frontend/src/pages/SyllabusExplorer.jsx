@@ -11,7 +11,7 @@ const NeonCard = ({ title, summary, onClick }) => (
     onClick={onClick}
     className="group relative w-full rounded-2xl p-0.5 focus:outline-none"
   >
-    <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 via-cyan-400 to-indigo-500 opacity-60 blur transition group-hover:opacity-100"></div>
+    <div className="absolute -inset-0.5 rounded-2xl bg-[conic-gradient(at_top_left,_var(--tw-gradient-stops))] from-fuchsia-500 via-cyan-400 to-indigo-500 opacity-60 blur-sm transition group-hover:opacity-100"></div>
     <div className="relative rounded-2xl bg-white dark:bg-zinc-950 p-5 border border-slate-200/60 dark:border-zinc-800/60 transition-transform group-hover:-translate-y-0.5">
       <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 line-clamp-3">{summary}</p>
@@ -19,6 +19,12 @@ const NeonCard = ({ title, summary, onClick }) => (
     </div>
   </button>
 );
+
+function SkeletonCard() {
+  return (
+    <div className="animate-pulse rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 p-5 h-36" />
+  )
+}
 
 export default function SyllabusExplorer() {
   const [items, setItems] = useState([]);
@@ -70,7 +76,11 @@ export default function SyllabusExplorer() {
           />
         </div>
 
-        {loading && <div className="text-slate-500">Loading syllabus...</div>}
+        {loading && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
+          </div>
+        )}
         {error && <div className="text-red-600">{error}</div>}
 
         {!loading && !error && (
@@ -83,8 +93,8 @@ export default function SyllabusExplorer() {
                   </div>
                 </Dialog.Trigger>
                 <Dialog.Portal>
-                  <Dialog.Overlay className="fixed inset-0 bg-black/50" />
-                  <Dialog.Content className="fixed left-1/2 top-10 -translate-x-1/2 w-[95vw] max-w-4xl rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 shadow-xl focus:outline-none">
+                  <Dialog.Overlay className="fixed inset-0 bg-black/50 data-[state=open]:animate-fade-in" />
+                  <Dialog.Content className="fixed left-1/2 top-10 -translate-x-1/2 w-[95vw] max-w-4xl rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 shadow-xl focus:outline-none data-[state=open]:animate-zoom-in">
                     <div className="flex items-start justify-between">
                       <Dialog.Title className="text-xl font-semibold tracking-tight">{s.subject}</Dialog.Title>
                       <Dialog.Close className="rounded-md border border-slate-200 dark:border-zinc-800 px-2 py-1 text-sm hover:bg-slate-50 dark:hover:bg-zinc-900">Close</Dialog.Close>
