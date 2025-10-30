@@ -329,7 +329,8 @@ def main():
     test_results = {
         "hello_world": False,
         "create_status": False,
-        "get_status": False
+        "get_status": False,
+        "get_syllabus": False
     }
     
     # Test 1: Hello World endpoint
@@ -341,6 +342,9 @@ def main():
     
     # Test 3: Get status checks (including verification of created item)
     test_results["get_status"] = test_get_status_checks(base_url, created_item)
+    
+    # Test 4: Get syllabus endpoint
+    test_results["get_syllabus"] = test_get_syllabus(base_url)
     
     # Summary
     print("\n" + "=" * 50)
