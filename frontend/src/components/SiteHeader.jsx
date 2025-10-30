@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 export default function SiteHeader() {
   const navLinkClass = ({ isActive }) =>
@@ -12,7 +13,7 @@ export default function SiteHeader() {
         <nav className="flex items-center gap-2">
           <NavLink to="/" className={navLinkClass} end>Home</NavLink>
           <NavLink to="/syllabus" className={navLinkClass}>Syllabus</NavLink>
-          <a href="https://github.com/DS-AI-GATE/dsai-gate" target="_blank" rel="noreferrer" className="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Repo</a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>
