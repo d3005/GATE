@@ -263,6 +263,286 @@ def test_get_syllabus(base_url):
         print(f"❌ GET /api/syllabus test FAILED - Exception: {str(e)}")
         return False
 
+def test_get_syllabus_meta(base_url):
+    """Test GET /api/syllabus/meta endpoint"""
+    print("\n=== Testing GET /api/syllabus/meta ===")
+    
+    try:
+        url = f"{base_url}/api/syllabus/meta"
+        print(f"Testing URL: {url}")
+        
+        response = requests.get(url, timeout=10)
+        print(f"Status Code: {response.status_code}")
+        print(f"Response Headers: {dict(response.headers)}")
+        
+        if response.status_code == 200:
+            data = response.json()
+            print(f"Response Data: {data}")
+            
+            # Validate structure: {updated_at: string|null, count: number}
+            if not isinstance(data, dict):
+                print(f"❌ GET /api/syllabus/meta test FAILED - Expected object, got: {type(data)}")
+                return False
+            
+            # Check required fields
+            required_fields = ["updated_at", "count"]
+            for field in required_fields:
+                if field not in data:
+                    print(f"❌ GET /api/syllabus/meta test FAILED - Missing '{field}' field")
+                    return False
+            
+            # Validate updated_at (string or null)
+            updated_at = data["updated_at"]
+            if updated_at is not None and not isinstance(updated_at, str):
+                print(f"❌ GET /api/syllabus/meta test FAILED - 'updated_at' should be string or null, got: {type(updated_at)}")
+                return False
+            
+            # If updated_at is a string, validate ISO format
+            if isinstance(updated_at, str):
+                try:
+                    datetime.fromisoformat(updated_at.replace('Z', '+00:00'))
+                    print(f"✅ Valid timestamp format: {updated_at}")
+                except ValueError as e:
+                    print(f"❌ GET /api/syllabus/meta test FAILED - Invalid timestamp format: {updated_at}, error: {e}")
+                    return False
+            
+            # Validate count (number)
+            count = data["count"]
+            if not isinstance(count, int):
+                print(f"❌ GET /api/syllabus/meta test FAILED - 'count' should be integer, got: {type(count)}")
+                return False
+            
+            if count < 0:
+                print(f"❌ GET /api/syllabus/meta test FAILED - 'count' should be non-negative, got: {count}")
+                return False
+            
+            print(f"✅ Meta data valid - updated_at: {updated_at}, count: {count}")
+            print("✅ GET /api/syllabus/meta test PASSED")
+            return True, data
+            
+        else:
+            print(f"❌ GET /api/syllabus/meta test FAILED - Status code: {response.status_code}")
+            print(f"Response body: {response.text}")
+            return False, None
+            
+    except Exception as e:
+        print(f"❌ GET /api/syllabus/meta test FAILED - Exception: {str(e)}")
+        return False, None
+
+def test_chunked_upload_workflow(base_url):
+    """Test chunked upload workflow for syllabus.json"""
+    print("\n=== Testing Chunked Upload Workflow ===")
+    
+    # Create a tiny test payload with 2 subjects
+    test_payload = [
+        {
+            "subject": "Test Subject 1",
+            "summary": "Test summary for subject 1",
+            "content": "Test content for subject 1 with some details."
+        },
+        {
+            "subject": "Test Subject 2", 
+            "summary": "Test summary for subject 2",
+            "content": "Test content for subject 2 with more details and information."
+        }
+    ]
+    
+    # Convert to JSON string and split into 2 chunks
+    json_data = json.dumps(test_payload, ensure_ascii=False, indent=2)
+    json_bytes = json_data.encode('utf-8')
+    
+    # Split into 2 chunks
+    chunk_size = len(json_bytes) // 2
+    chunk_0 = json_bytes[:chunk_size]
+    chunk_1 = json_bytes[chunk_size:]
+    
+    print(f"Total payload size: {len(json_bytes)} bytes")
+    print(f"Chunk 0 size: {len(chunk_0)} bytes")
+    print(f"Chunk 1 size: {len(chunk_1)} bytes")
+    
+    try:
+        # Step 1: Initialize upload
+        print("\n--- Step 1: Initialize Upload ---")
+        init_url = f"{base_url}/api/syllabus/upload/init"
+        print(f"Testing URL: {init_url}")
+        
+        init_response = requests.post(init_url, timeout=10)
+        print(f"Status Code: {init_response.status_code}")
+        
+        if init_response.status_code != 200:
+            print(f"❌ Upload init FAILED - Status code: {init_response.status_code}")
+            print(f"Response body: {init_response.text}")
+            return False
+        
+        init_data = init_response.json()
+        print(f"Init Response: {init_data}")
+        
+        if "upload_id" not in init_data:
+            print(f"❌ Upload init FAILED - Missing upload_id in response")
+            return False
+        
+        upload_id = init_data["upload_id"]
+        print(f"✅ Upload initialized with ID: {upload_id}")
+        
+        # Step 2: Upload chunks
+        print("\n--- Step 2: Upload Chunks ---")
+        chunk_url = f"{base_url}/api/syllabus/upload/chunk"
+        
+        # Upload chunk 0
+        print(f"Uploading chunk 0...")
+        chunk_0_files = {'chunk': ('chunk_0', chunk_0, 'application/octet-stream')}
+        chunk_0_data = {
+            'upload_id': upload_id,
+            'chunk_index': 0,
+            'total_chunks': 2
+        }
+        
+        chunk_0_response = requests.post(chunk_url, data=chunk_0_data, files=chunk_0_files, timeout=10)
+        print(f"Chunk 0 Status Code: {chunk_0_response.status_code}")
+        
+        if chunk_0_response.status_code != 200:
+            print(f"❌ Chunk 0 upload FAILED - Status code: {chunk_0_response.status_code}")
+            print(f"Response body: {chunk_0_response.text}")
+            return False
+        
+        chunk_0_result = chunk_0_response.json()
+        print(f"Chunk 0 Response: {chunk_0_result}")
+        
+        if not chunk_0_result.get("ok"):
+            print(f"❌ Chunk 0 upload FAILED - Response not ok: {chunk_0_result}")
+            return False
+        
+        print(f"✅ Chunk 0 uploaded successfully")
+        
+        # Upload chunk 1
+        print(f"Uploading chunk 1...")
+        chunk_1_files = {'chunk': ('chunk_1', chunk_1, 'application/octet-stream')}
+        chunk_1_data = {
+            'upload_id': upload_id,
+            'chunk_index': 1,
+            'total_chunks': 2
+        }
+        
+        chunk_1_response = requests.post(chunk_url, data=chunk_1_data, files=chunk_1_files, timeout=10)
+        print(f"Chunk 1 Status Code: {chunk_1_response.status_code}")
+        
+        if chunk_1_response.status_code != 200:
+            print(f"❌ Chunk 1 upload FAILED - Status code: {chunk_1_response.status_code}")
+            print(f"Response body: {chunk_1_response.text}")
+            return False
+        
+        chunk_1_result = chunk_1_response.json()
+        print(f"Chunk 1 Response: {chunk_1_result}")
+        
+        if not chunk_1_result.get("ok"):
+            print(f"❌ Chunk 1 upload FAILED - Response not ok: {chunk_1_result}")
+            return False
+        
+        print(f"✅ Chunk 1 uploaded successfully")
+        
+        # Step 3: Complete upload with commit=false first (preview)
+        print("\n--- Step 3a: Complete Upload (Preview, commit=false) ---")
+        complete_url = f"{base_url}/api/syllabus/upload/complete"
+        
+        complete_preview_data = {
+            'upload_id': upload_id,
+            'total_chunks': 2,
+            'commit': False
+        }
+        
+        complete_preview_response = requests.post(complete_url, data=complete_preview_data, timeout=10)
+        print(f"Complete Preview Status Code: {complete_preview_response.status_code}")
+        
+        if complete_preview_response.status_code != 200:
+            print(f"❌ Complete preview FAILED - Status code: {complete_preview_response.status_code}")
+            print(f"Response body: {complete_preview_response.text}")
+            return False
+        
+        complete_preview_result = complete_preview_response.json()
+        print(f"Complete Preview Response: {complete_preview_result}")
+        
+        if not complete_preview_result.get("ok"):
+            print(f"❌ Complete preview FAILED - Response not ok: {complete_preview_result}")
+            return False
+        
+        # Should have preview_count, not updated_at/count since commit=false
+        if "preview_count" not in complete_preview_result:
+            print(f"❌ Complete preview FAILED - Missing preview_count in response")
+            return False
+        
+        if complete_preview_result["preview_count"] != 2:
+            print(f"❌ Complete preview FAILED - Expected preview_count=2, got: {complete_preview_result['preview_count']}")
+            return False
+        
+        print(f"✅ Preview complete - preview_count: {complete_preview_result['preview_count']}")
+        
+        # Step 3b: Complete upload with commit=true (actual commit)
+        print("\n--- Step 3b: Complete Upload (Commit, commit=true) ---")
+        
+        complete_commit_data = {
+            'upload_id': upload_id,
+            'total_chunks': 2,
+            'commit': True
+        }
+        
+        complete_commit_response = requests.post(complete_url, data=complete_commit_data, timeout=10)
+        print(f"Complete Commit Status Code: {complete_commit_response.status_code}")
+        
+        if complete_commit_response.status_code != 200:
+            print(f"❌ Complete commit FAILED - Status code: {complete_commit_response.status_code}")
+            print(f"Response body: {complete_commit_response.text}")
+            return False
+        
+        complete_commit_result = complete_commit_response.json()
+        print(f"Complete Commit Response: {complete_commit_result}")
+        
+        if not complete_commit_result.get("ok"):
+            print(f"❌ Complete commit FAILED - Response not ok: {complete_commit_result}")
+            return False
+        
+        # Should have updated_at and count since commit=true
+        if "updated_at" not in complete_commit_result or "count" not in complete_commit_result:
+            print(f"❌ Complete commit FAILED - Missing updated_at or count in response")
+            return False
+        
+        if complete_commit_result["count"] != 2:
+            print(f"❌ Complete commit FAILED - Expected count=2, got: {complete_commit_result['count']}")
+            return False
+        
+        print(f"✅ Commit complete - updated_at: {complete_commit_result['updated_at']}, count: {complete_commit_result['count']}")
+        
+        # Step 4: Verify the syllabus endpoint reflects the update
+        print("\n--- Step 4: Verify Syllabus Update ---")
+        
+        syllabus_response = requests.get(f"{base_url}/api/syllabus", timeout=10)
+        if syllabus_response.status_code != 200:
+            print(f"❌ Syllabus verification FAILED - Status code: {syllabus_response.status_code}")
+            return False
+        
+        syllabus_data = syllabus_response.json()
+        
+        if len(syllabus_data) != 2:
+            print(f"❌ Syllabus verification FAILED - Expected 2 subjects, got: {len(syllabus_data)}")
+            return False
+        
+        # Check if our test subjects are there
+        subjects = [item["subject"] for item in syllabus_data]
+        expected_subjects = ["Test Subject 1", "Test Subject 2"]
+        
+        for expected_subject in expected_subjects:
+            if expected_subject not in subjects:
+                print(f"❌ Syllabus verification FAILED - Missing subject: {expected_subject}")
+                return False
+        
+        print(f"✅ Syllabus updated successfully with test subjects: {subjects}")
+        
+        print("✅ Chunked Upload Workflow test PASSED")
+        return True
+        
+    except Exception as e:
+        print(f"❌ Chunked Upload Workflow test FAILED - Exception: {str(e)}")
+        return False
+
 def main():
     """Main test runner"""
     print("🚀 Starting Backend API Tests")
