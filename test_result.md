@@ -177,7 +177,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Backend testing complete - all endpoints working"
+    - "Backend testing complete - all endpoints working including new syllabus endpoint"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
