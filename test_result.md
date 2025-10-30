@@ -202,7 +202,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Backend testing complete - all endpoints working including new syllabus endpoint"
+    - "Backend retest complete - all endpoints working including updated syllabus structure and new meta/upload endpoints"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -214,3 +214,5 @@ agent_communication:
     message: "✅ Backend testing complete! All 3 endpoints passed comprehensive tests: GET /api/ (hello world), POST /api/status (create with MongoDB persistence), GET /api/status (list with timestamp validation). Created backend_test.py for future testing. MongoDB integration working correctly. Ready for frontend development/redesign."
   - agent: "testing"
     message: "✅ New syllabus endpoint testing complete! GET /api/syllabus endpoint successfully tested and validated. Returns 4 subjects (Mathematics, Programming and Data Structures, Databases and Warehousing, Artificial Intelligence) with proper structure. All URLs are valid HTTP/HTTPS format. JSON serialization works correctly with 200 status. All existing endpoints re-validated with no regressions. Updated backend_test.py to include syllabus testing. All 4 backend endpoints now fully functional."
+  - agent: "testing"
+    message: "✅ Backend retest after upgrades complete! All 6 endpoints passed comprehensive tests: 1) Regression checks: GET /api/, POST/GET /api/status still working correctly, 2) Updated GET /api/syllabus now returns correct {subject, summary, content} structure with 8 subjects, 3) New GET /api/syllabus/meta returns {updated_at, count} metadata correctly, 4) Complete chunked upload workflow tested with 2-chunk payload: init → chunk uploads → complete (preview & commit) → verification. All endpoints working correctly with proper validation, atomic operations, and MongoDB integration. Updated backend_test.py with new test functions."
