@@ -157,6 +157,31 @@ backend:
       - working: true
         agent: "testing"
         comment: "✅ PASSED - GET /api/syllabus returns array of 4 subjects with correct structure: [{ subject: string, topics: [{ name: string, resources: [{title, url}] }] }]. All URLs are valid HTTP/HTTPS format. JSON serialization works correctly with 200 status code. Validated structure includes Mathematics, Programming and Data Structures, Databases and Warehousing, and Artificial Intelligence subjects with proper topic and resource hierarchies."
+      - working: true
+        agent: "testing"
+        comment: "✅ RETEST PASSED - Updated structure validation for new format {subject, summary, content}. Returns 8 subjects with correct string fields. All subjects have valid subject names, summaries, and content. JSON serialization works correctly with 200 status code."
+  - task: "GET /api/syllabus/meta (syllabus metadata)"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - GET /api/syllabus/meta returns correct structure {updated_at: string|null, count: number}. Timestamp format is valid ISO format. Count matches actual syllabus entries (8). Response: {'updated_at': '2025-10-30T07:15:21.604607+00:00', 'count': 8}"
+  - task: "Chunked upload workflow for syllabus.json"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Complete chunked upload workflow tested successfully: 1) POST /api/syllabus/upload/init returns upload_id, 2) POST /api/syllabus/upload/chunk handles 2-chunk payload correctly, 3) POST /api/syllabus/upload/complete with commit=false returns preview_count, 4) POST /api/syllabus/upload/complete with commit=true updates file and returns updated_at/count, 5) GET /api/syllabus reflects the update. All endpoints working correctly with proper validation and atomic file operations."
 frontend:
   - task: "Basic Home page + axios call to /api/"
     implemented: true
