@@ -202,7 +202,7 @@ def test_get_status_checks(base_url, created_item=None):
         return False
 
 def test_get_syllabus(base_url):
-    """Test GET /api/syllabus endpoint"""
+    """Test GET /api/syllabus endpoint - Updated for new structure with subject, summary, content"""
     print("\n=== Testing GET /api/syllabus ===")
     
     try:
@@ -229,74 +229,27 @@ def test_get_syllabus(base_url):
             
             print(f"✅ Found {len(data)} subject(s)")
             
-            # Validate structure of each subject
-            for i, subject in enumerate(data):
+            # Validate structure of each subject - NEW STRUCTURE: {subject, summary, content}
+            for i, subject_entry in enumerate(data):
                 # Check required fields
-                if not isinstance(subject, dict):
+                if not isinstance(subject_entry, dict):
                     print(f"❌ GET /api/syllabus test FAILED - Subject {i} is not an object")
                     return False
                 
-                if "subject" not in subject:
-                    print(f"❌ GET /api/syllabus test FAILED - Subject {i} missing 'subject' field")
-                    return False
-                
-                if "topics" not in subject:
-                    print(f"❌ GET /api/syllabus test FAILED - Subject {i} missing 'topics' field")
-                    return False
-                
-                if not isinstance(subject["subject"], str):
-                    print(f"❌ GET /api/syllabus test FAILED - Subject {i} 'subject' field is not a string")
-                    return False
-                
-                if not isinstance(subject["topics"], list):
-                    print(f"❌ GET /api/syllabus test FAILED - Subject {i} 'topics' field is not an array")
-                    return False
-                
-                print(f"✅ Subject {i}: '{subject['subject']}' with {len(subject['topics'])} topics")
-                
-                # Validate topics structure
-                for j, topic in enumerate(subject["topics"]):
-                    if not isinstance(topic, dict):
-                        print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j} is not an object")
+                # Check for required fields: subject, summary, content
+                required_fields = ["subject", "summary", "content"]
+                for field in required_fields:
+                    if field not in subject_entry:
+                        print(f"❌ GET /api/syllabus test FAILED - Subject {i} missing '{field}' field")
                         return False
                     
-                    if "name" not in topic:
-                        print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j} missing 'name' field")
+                    if not isinstance(subject_entry[field], str):
+                        print(f"❌ GET /api/syllabus test FAILED - Subject {i} '{field}' field is not a string, got: {type(subject_entry[field])}")
                         return False
-                    
-                    if "resources" not in topic:
-                        print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j} missing 'resources' field")
-                        return False
-                    
-                    if not isinstance(topic["name"], str):
-                        print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j} 'name' field is not a string")
-                        return False
-                    
-                    if not isinstance(topic["resources"], list):
-                        print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j} 'resources' field is not an array")
-                        return False
-                    
-                    # Validate resources structure and URLs
-                    for k, resource in enumerate(topic["resources"]):
-                        if not isinstance(resource, dict):
-                            print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j}, Resource {k} is not an object")
-                            return False
-                        
-                        if "title" not in resource or "url" not in resource:
-                            print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j}, Resource {k} missing 'title' or 'url' field")
-                            return False
-                        
-                        if not isinstance(resource["title"], str) or not isinstance(resource["url"], str):
-                            print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j}, Resource {k} 'title' or 'url' is not a string")
-                            return False
-                        
-                        # Validate URL format (HTTP/HTTPS)
-                        url_to_check = resource["url"]
-                        if not (url_to_check.startswith("http://") or url_to_check.startswith("https://")):
-                            print(f"❌ GET /api/syllabus test FAILED - Subject {i}, Topic {j}, Resource {k} URL is not HTTP/HTTPS: {url_to_check}")
-                            return False
-                        
-                        print(f"  ✅ Resource: '{resource['title']}' -> {resource['url']}")
+                
+                print(f"✅ Subject {i}: '{subject_entry['subject']}'")
+                print(f"  Summary: {subject_entry['summary'][:100]}..." if len(subject_entry['summary']) > 100 else f"  Summary: {subject_entry['summary']}")
+                print(f"  Content length: {len(subject_entry['content'])} characters")
             
             print("✅ GET /api/syllabus test PASSED")
             return True
